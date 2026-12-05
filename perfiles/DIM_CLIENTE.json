@@ -1,0 +1,32 @@
+{
+ "modo": "consulta",
+ "origen": "",
+ "consulta": "SELECT c.id AS IdCliente, p.n1, p.n2, p.a1, p.a2, p.dni AS Dni, p.correo AS Correo FROM dbo.clientes c JOIN dbo.personas p ON p.id = c.id_persona",
+ "maps": [
+  {
+   "src": "IdCliente",
+   "op": "none",
+   "param": "",
+   "dest": "ID_CLIENTE"
+  },
+  {
+   "src": "n1",
+   "op": "concat",
+   "param": " {n2} {a1} {a2}",
+   "dest": "NOMBRE_COMPLETO"
+  },
+  {
+   "src": "Correo",
+   "op": "lower",
+   "param": "",
+   "dest": "CORREO"
+  },
+  {
+   "src": "Dni",
+   "op": "none",
+   "param": "",
+   "dest": "DNI"
+  }
+ ],
+ "destino": "DIM_CLIENTE"
+}

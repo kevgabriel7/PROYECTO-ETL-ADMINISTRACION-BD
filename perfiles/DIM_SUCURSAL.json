@@ -1,0 +1,38 @@
+{
+ "modo": "consulta",
+ "origen": "",
+ "consulta": "SELECT s.id AS IdSucursal, s.codigo AS Codigo, s.nombre AS Nombre, s.direccion AS Direccion, c.IdCiudad FROM dbo.sucursales s JOIN (SELECT MIN(id) AS IdCiudad, ciudad FROM dbo.sucursales GROUP BY ciudad) c ON c.ciudad = s.ciudad",
+ "maps": [
+  {
+   "src": "IdSucursal",
+   "op": "none",
+   "param": "",
+   "dest": "ID_SUCURSAL"
+  },
+  {
+   "src": "Codigo",
+   "op": "none",
+   "param": "",
+   "dest": "CODIGO"
+  },
+  {
+   "src": "Nombre",
+   "op": "none",
+   "param": "",
+   "dest": "NOMBRE_SUCURSAL"
+  },
+  {
+   "src": "IdCiudad",
+   "op": "none",
+   "param": "",
+   "dest": "ID_CIUDAD"
+  },
+  {
+   "src": "Direccion",
+   "op": "none",
+   "param": "",
+   "dest": "DIRECCION"
+  }
+ ],
+ "destino": "DIM_SUCURSAL"
+}

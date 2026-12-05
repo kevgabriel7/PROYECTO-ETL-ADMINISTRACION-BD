@@ -1,0 +1,20 @@
+{
+    "modo": "consulta",
+    "origen": "",
+    "consulta": "select id,ciudad from sucursales",
+    "destino": "DIM_CIUDAD",
+    "maps": [
+        {
+            "src": "id",
+            "op": "none",
+            "param": "",
+            "dest": "ID_CIUDAD"
+        },
+        {
+            "src": "ciudad",
+            "op": "none",
+            "param": "",
+            "dest": "NOMBRE_CIUDAD"
+        }
+    ]
+}

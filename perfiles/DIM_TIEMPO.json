@@ -1,0 +1,50 @@
+{
+    "modo": "tabla",
+    "origen": "dbo.encabezado_factura",
+    "consulta": "",
+    "destino": "DIM_TIEMPO",
+    "maps": [
+        {
+            "src": "fecha",
+            "op": "yyyymmdd",
+            "param": "",
+            "dest": "ID_FECHA_VENTA"
+        },
+        {
+            "src": "fecha",
+            "op": "fecha",
+            "param": "",
+            "dest": "FECHA"
+        },
+        {
+            "src": "fecha",
+            "op": "semana",
+            "param": "",
+            "dest": "SEMANA"
+        },
+        {
+            "src": "fecha",
+            "op": "trimestre",
+            "param": "",
+            "dest": "TRIMESTRE"
+        },
+        {
+            "src": "fecha",
+            "op": "nombre_dia",
+            "param": "",
+            "dest": "DIA_SEMANA"
+        },
+        {
+            "src": "fecha",
+            "op": "nombre_mes",
+            "param": "",
+            "dest": "NOMBRE_MES"
+        },
+        {
+            "src": "fecha",
+            "op": "anio",
+            "param": "",
+            "dest": "ANIO"
+        }
+    ]
+}

@@ -1,0 +1,56 @@
+{
+ "modo": "consulta",
+ "origen": "",
+ "consulta": "SELECT dp.id AS IdHecho, ef.id_empleado AS IdEmpleado, ef.fecha AS Fecha, dp.id_producto AS IdProducto, ef.id_cliente AS IdCliente, cf.id_sucursal AS IdSucursal, COALESCE(dp.total, dp.cantidad * dp.precio_unitario) AS TotalVenta, dp.cantidad AS Cantidad FROM dbo.detalle_productos dp JOIN dbo.detalle_factura df ON df.id = dp.id_detalle_factura JOIN dbo.encabezado_factura ef ON ef.id = df.id_encabezado JOIN dbo.codigo_facturacion cf ON cf.id = ef.id_codigo_facturacion",
+ "maps": [
+  {
+   "src": "IdHecho",
+   "op": "none",
+   "param": "",
+   "dest": "ID_HECHO_VENTAS"
+  },
+  {
+   "src": "IdEmpleado",
+   "op": "none",
+   "param": "",
+   "dest": "ID_EMPLEADO"
+  },
+  {
+   "src": "Fecha",
+   "op": "yyyymmdd",
+   "param": "",
+   "dest": "ID_FECHA_VENTA"
+  },
+  {
+   "src": "IdProducto",
+   "op": "none",
+   "param": "",
+   "dest": "ID_PRODUCTO"
+  },
+  {
+   "src": "IdCliente",
+   "op": "none",
+   "param": "",
+   "dest": "ID_CLIENTE"
+  },
+  {
+   "src": "IdSucursal",
+   "op": "none",
+   "param": "",
+   "dest": "ID_SUCURSAL"
+  },
+  {
+   "src": "TotalVenta",
+   "op": "none",
+   "param": "",
+   "dest": "TOTAL_VENTAS"
+  },
+  {
+   "src": "Cantidad",
+   "op": "none",
+   "param": "",
+   "dest": "CANTIDAD_PRODUCTOS_VENTAS"
+  }
+ ],
+ "destino": "TABLA_HECHOS"
+}

@@ -1,0 +1,32 @@
+{
+ "modo": "consulta",
+ "origen": "",
+ "consulta": "SELECT e.id AS IdEmpleado, p.n1, p.n2, p.a1, p.a2, p.dni AS Dni, e.fecha_contratacion AS FechaContratacion FROM dbo.empleados e JOIN dbo.personas p ON p.id = e.id_persona",
+ "maps": [
+  {
+   "src": "IdEmpleado",
+   "op": "none",
+   "param": "",
+   "dest": "ID_EMPLEADO"
+  },
+  {
+   "src": "n1",
+   "op": "concat",
+   "param": " {n2} {a1} {a2}",
+   "dest": "NOMBRE_COMPLETO"
+  },
+  {
+   "src": "Dni",
+   "op": "none",
+   "param": "",
+   "dest": "DNI"
+  },
+  {
+   "src": "FechaContratacion",
+   "op": "none",
+   "param": "",
+   "dest": "FECHA_CONTRATACION"
+  }
+ ],
+ "destino": "DIM_EMPLEADO"
+}

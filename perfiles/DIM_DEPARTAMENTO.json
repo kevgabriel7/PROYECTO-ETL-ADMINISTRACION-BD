@@ -1,0 +1,26 @@
+{
+    "modo": "tabla",
+    "origen": "dbo.departamentos",
+    "consulta": "SELECT ID,CODIGO FROM DEPARTAMENTOS",
+    "destino": "DIM_DEPARTAMENTO",
+    "maps": [
+        {
+            "src": "id",
+            "op": "none",
+            "param": "",
+            "dest": "ID_DEPARTAMENTO"
+        },
+        {
+            "src": "codigo",
+            "op": "none",
+            "param": "",
+            "dest": "CODIGO_DEPARTAMENTO"
+        },
+        {
+            "src": "nombre",
+            "op": "none",
+            "param": "",
+            "dest": "NOMBRE_DEPARTAMENTO"
+        }
+    ]
+}
