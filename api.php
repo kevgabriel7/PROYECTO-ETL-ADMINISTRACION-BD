@@ -91,6 +91,14 @@ try {
 
         case 'guardar':
             $destino = $input['destino'] ?? '';
+
+            // En modo tabla no se guarda ninguna consulta; en modo consulta es obligatoria.
+            if (($input['modo'] ?? 'tabla') === 'consulta') {
+                validar_consulta($input['consulta'] ?? '');
+            } else {
+                $input['consulta'] = '';
+            }
+
             $contenido = json_encode($input, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
             file_put_contents(perfil_path($destino), $contenido);
             out(['ok' => true]);

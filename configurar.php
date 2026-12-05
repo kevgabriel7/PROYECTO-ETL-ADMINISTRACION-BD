@@ -176,7 +176,7 @@ cabecera(
   const perfil = () => ({
     modo:     modo(),
     origen:   modo() === 'tabla' ? $('#origen').value : '',
-    consulta: $('#consulta').value,
+    consulta: modo() === 'consulta' ? $('#consulta').value.trim() : '',
     destino:  $('#destino').value,
     maps:     filas().map(tr => ({
       src:   tr.querySelector('.src').value,
@@ -218,22 +218,12 @@ cabecera(
       $('#origen').innerHTML  = opts(origenes);
       $('#destino').innerHTML = opts(destinos, tabla);
 
-      const { perfil: p } = await api('perfil', { t: $('#destino').value });
-      if (p) {
-        document.querySelector(`input[name=modo][value=${p.modo || 'tabla'}]`).checked = true;
-        if (p.origen) $('#origen').value = p.origen;
-        $('#consulta').value = p.consulta || '';
-      }
-
+      // La pantalla siempre arranca en blanco: NO se cargan consulta, campos ni mapeos guardados.
+      // El perfil guardado sigue existiendo (lo usan los botones de index.php) y solo
+      // se reemplaza cuando se pulsa "Guardar y ejecutar".
       vistaModo();
       await cargarDestino();
-      await cargarCols();
-
-      if (p) {
-        p.maps.forEach(addRow);
-      } else {
-        addRow();
-      }
+      await cargarCols();   // en modo tabla muestra los campos de la tabla, todos sin marcar
     } catch (e) {
       mostrar(e);
     }
@@ -258,6 +248,8 @@ cabecera(
 
   $('#analizar').onclick = async () => {
     reiniciar();
+    srcCols = [];
+    chips();
     try {
       await cargarCols();
       log($('#con'), '-> Consulta analizada: ' + srcCols.length + ' columnas.');
@@ -265,6 +257,16 @@ cabecera(
       mostrar(e);
     }
   };
+
+  // Al vaciar la consulta: se limpian chips y filas de mapeo de la pantalla.
+  // El perfil guardado NO se toca; solo cambia cuando se guarda una configuración válida.
+  $('#consulta').addEventListener('input', () => {
+    if ($('#consulta').value.trim() !== '') return;
+
+    reiniciar();
+    srcCols = [];
+    chips();
+  });
 
   $('#destino').onchange = async () => {
     reiniciar();

@@ -1,17 +1,17 @@
 {
     "modo": "consulta",
     "origen": "",
-    "consulta": "select id,ciudad from sucursales",
+    "consulta": "SELECT MIN(id) AS IdCiudad, ciudad AS Ciudad FROM dbo.sucursales GROUP BY ciudad",
     "destino": "DIM_CIUDAD",
     "maps": [
         {
-            "src": "id",
+            "src": "IdCiudad",
             "op": "none",
             "param": "",
             "dest": "ID_CIUDAD"
         },
         {
-            "src": "ciudad",
+            "src": "Ciudad",
             "op": "none",
             "param": "",
             "dest": "NOMBRE_CIUDAD"

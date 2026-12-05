@@ -1,56 +1,56 @@
 {
- "modo": "tabla",
- "origen": "dbo.productos",
- "consulta": "",
- "maps": [
-  {
-   "src": "id",
-   "op": "none",
-   "param": "",
-   "dest": "ID_PRODUCTO"
-  },
-  {
-   "src": "codigo",
-   "op": "none",
-   "param": "",
-   "dest": "CODIGO"
-  },
-  {
-   "src": "nombre",
-   "op": "none",
-   "param": "",
-   "dest": "NOMBRE_PRODUCTO"
-  },
-  {
-   "src": "descripcion",
-   "op": "none",
-   "param": "",
-   "dest": "DESCRIPCION"
-  },
-  {
-   "src": "precio_actual",
-   "op": "none",
-   "param": "",
-   "dest": "PRECIO_PRODUCTO"
-  },
-  {
-   "src": "fecha_vencimiento",
-   "op": "none",
-   "param": "",
-   "dest": "FECHA_VENCIMIENTO"
-  },
-  {
-   "src": "id_marca",
-   "op": "none",
-   "param": "",
-   "dest": "ID_MARCA"
-  },
-  {
-   "src": "id_departamento",
-   "op": "none",
-   "param": "",
-   "dest": "ID_DEPARTAMENTO"
-  }
- ],
- "destino": "DIM_PRODUCTO"
+    "modo": "tabla",
+    "origen": "dbo.productos",
+    "consulta": "",
+    "destino": "DIM_PRODUCTO",
+    "maps": [
+        {
+            "src": "id",
+            "op": "none",
+            "param": "",
+            "dest": "ID_PRODUCTO"
+        },
+        {
+            "src": "codigo",
+            "op": "none",
+            "param": "",
+            "dest": "CODIGO"
+        },
+        {
+            "src": "nombre",
+            "op": "none",
+            "param": "",
+            "dest": "NOMBRE_PRODUCTO"
+        },
+        {
+            "src": "descripcion",
+            "op": "none",
+            "param": "",
+            "dest": "DESCRIPCION"
+        },
+        {
+            "src": "fecha_vencimiento",
+            "op": "none",
+            "param": "",
+            "dest": "FECHA_VENCIMIENTO"
+        },
+        {
+            "src": "precio_actual",
+            "op": "none",
+            "param": "",
+            "dest": "PRECIO_PRODUCTO"
+        },
+        {
+            "src": "id_marca",
+            "op": "none",
+            "param": "",
+            "dest": "ID_MARCA"
+        },
+        {
+            "src": "id_departamento",
+            "op": "none",
+            "param": "",
+            "dest": "ID_DEPARTAMENTO"
+        }
+    ]
 }
